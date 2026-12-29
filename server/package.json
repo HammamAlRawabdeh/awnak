@@ -1,0 +1,12 @@
+{
+  "name": "awnak-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test --test-concurrency=4",
+    "simulate": "node tools/simulate-watch.js"
+  }
+}

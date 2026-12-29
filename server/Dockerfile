@@ -1,0 +1,8 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY package.json ./
+COPY src ./src
+COPY tools ./tools
+RUN mkdir data && chown node data
+USER node
+CMD ["node", "src/main.js"]

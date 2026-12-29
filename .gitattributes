@@ -1,0 +1,7 @@
+# Shell scripts must keep Linux line endings, even in a copy made on Windows.
+*.sh text eol=lf
+gradlew text eol=lf
+*.amr binary
+*.png binary
+*.ttf binary
+*.pdf binary

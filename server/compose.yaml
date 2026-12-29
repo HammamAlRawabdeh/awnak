@@ -1,0 +1,26 @@
+services:
+  awnak:
+    build: .
+    restart: unless-stopped
+    ports: ["5088:5088"] # the watch connects here
+    environment:
+      DB_PATH: /app/data/awnak.db
+      TRUST_PROXY: "1"
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+      GEOLOCATE_URL: ${GEOLOCATE_URL:-}
+      GEOLOCATE_DAILY_LIMIT: ${GEOLOCATE_DAILY_LIMIT:-}
+      ALLOWED_IMEIS: ${ALLOWED_IMEIS:-}
+      FIREBASE_SERVICE_ACCOUNT: /app/secrets/firebase.json
+    volumes:
+      - data:/app/data
+      - ./secrets:/app/secrets:ro
+    logging: { options: { max-size: 10m, max-file: "5" } }
+  caddy: # gives the app a secure https address
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:?run setup.sh first} --to awnak:8080
+    volumes: ["certificates:/data"]
+volumes:
+  data:
+  certificates:
